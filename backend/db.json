@@ -11,14 +11,14 @@
       "createdAt": "2026-07-27T19:22:39.862Z"
     },
     {
-      "id": "1785262689087",
-      "title": "testa",
-      "description": "testa",
+      "id": "1785270772805",
+      "title": "Jaqueta",
+      "description": "Com logo e cores da Unifor",
       "category": "Outros",
-      "price": "400",
+      "price": "150",
       "isDonation": false,
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/69/Human_Forehead.JPG",
-      "createdAt": "2026-07-28T18:18:09.087Z"
+      "imageUrl": "https://cdn.awsli.com.br/2500x2500/1276/1276466/produto/139274605/568392594b.jpg",
+      "createdAt": "2026-07-28T20:32:52.805Z"
     }
   ]
 }
