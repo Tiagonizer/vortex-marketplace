@@ -8,8 +8,8 @@ function LandingPage() {
   // Busca os itens na API quando a página carrega, ou quando o filtro muda
   useEffect(() => {
     const url = categoriaFiltro
-      ? `http://localhost:3000/items?category=${categoriaFiltro}`
-      : 'http://localhost:3000/items'
+  ? `${import.meta.env.VITE_API_URL}/items?category=${categoriaFiltro}`
+  : `${import.meta.env.VITE_API_URL}/items`
 
     fetch(url)
       .then(res => res.json())
@@ -28,7 +28,7 @@ function LandingPage() {
         </p>
         <div className="cta-buttons">
           <Link to="/app" className="btn-primary">Anunciar um item</Link>
-          <Link to="/app" className="btn-secondary">Buscar itens</Link>
+          <a href="#vitrine" className="btn-secondary">Buscar itens</a>
         </div>
       </header>
 
@@ -48,6 +48,7 @@ function LandingPage() {
       </section>
 
       <section className="vitrine">
+        <section className="vitrine" id="vitrine"></section>
         <h2>Últimos anúncios</h2>
 
         <div className="filtros">
