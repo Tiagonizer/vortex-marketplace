@@ -13,10 +13,10 @@ const PORT = process.env.PORT || 3000;
 
 // Criar um novo anuncio
 app.post('/items', async (req, res) => {
-  const { title, description, category, price, isDonation, imageUrl } = req.body;
+  const { title, description, category, price, isDonation, imageUrl, contact, ownerId } = req.body;
 
-  if (!title || !category) {
-    return res.status(400).json({ error: 'Titulo e categoria sao obrigatorios.' });
+  if (!title || !category || !contact || !ownerId) {
+    return res.status(400).json({ error: 'Titulo, categoria, contato e identificacao do usuario sao obrigatorios.' });
   }
 
   const newItem = {
@@ -27,6 +27,8 @@ app.post('/items', async (req, res) => {
     price: isDonation ? null : price,
     isDonation: !!isDonation,
     imageUrl: imageUrl || '',
+    contact,
+    ownerId,
     createdAt: new Date().toISOString(),
   };
 
@@ -51,10 +53,16 @@ app.get('/items', (req, res) => {
 // Deletar um item pelo ID
 app.delete('/items/:id', async (req, res) => {
   const { id } = req.params;
-  const itemExists = db.data.items.some(item => item.id === id);
+  const { ownerId } = req.query;
 
-  if (!itemExists) {
+  const item = db.data.items.find(item => item.id === id);
+
+  if (!item) {
     return res.status(404).json({ error: 'Item nao encontrado.' });
+  }
+
+  if (item.ownerId !== ownerId) {
+    return res.status(403).json({ error: 'Voce nao tem permissao para excluir este item.' });
   }
 
   db.data.items = db.data.items.filter(item => item.id !== id);

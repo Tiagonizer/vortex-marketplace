@@ -47,7 +47,7 @@ function LandingPage() {
         </div>
       </section>
 
-      <section className="vitrine">
+      
         <section className="vitrine" id="vitrine"></section>
         <h2>Últimos anúncios</h2>
 
@@ -69,10 +69,11 @@ function LandingPage() {
               <p>{item.description}</p>
               <span className="categoria">{item.category}</span>
               <strong>{item.isDonation ? 'Doação' : `R$ ${item.price}`}</strong>
+              <span className="contato">📞 {item.contact}</span>
             </div>
-))}
+          ))}
         </div>
-      </section>
+      
     </div>
   )
 }

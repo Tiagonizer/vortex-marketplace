@@ -2,17 +2,29 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 function AppMobile() {
+  const myOwnerId = getOwnerId()
   const [items, setItems] = useState([])
   const [formData, setFormData] = useState({
-    title: '',
-    description: '',
-    category: 'Livros',
-    price: '',
-    isDonation: false,
-    imageUrl: '',
-  })
+  title: '',
+  description: '',
+  category: 'Livros',
+  price: '',
+  isDonation: false,
+  imageUrl: '',
+  contact: '',
+})
   const [enviando, setEnviando] = useState(false)
   const [mensagem, setMensagem] = useState('')
+
+  // Gera (ou recupera) um identificador único e anônimo para este navegador
+function getOwnerId() {
+  let ownerId = localStorage.getItem('vortex_owner_id')
+  if (!ownerId) {
+    ownerId = crypto.randomUUID()
+    localStorage.setItem('vortex_owner_id', ownerId)
+  }
+  return ownerId
+}
 
   // Busca os itens sempre que a página carrega
   useEffect(() => {
@@ -44,7 +56,7 @@ function AppMobile() {
       const res = await fetch(`${import.meta.env.VITE_API_URL}/items`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, ownerId: myOwnerId }),
       })
 
       if (!res.ok) {
@@ -60,7 +72,8 @@ function AppMobile() {
         price: '',
         isDonation: false,
         imageUrl: '',
-      })
+        contact: '',
+    })
       buscarItens() // recarrega a lista com o novo item incluído
     } catch (err) {
       setMensagem(`Erro: ${err.message}`)
@@ -71,8 +84,16 @@ function AppMobile() {
 
   async function handleDelete(id) {
   try {
-    await fetch(`${import.meta.env.VITE_API_URL}/items/${id}`, { method: 'DELETE' })
-    buscarItens() // recarrega a lista sem o item deletado
+    const res = await fetch(
+      `${import.meta.env.VITE_API_URL}/items/${id}?ownerId=${myOwnerId}`,
+      { method: 'DELETE' }
+    )
+    if (!res.ok) {
+      const erro = await res.json()
+      alert(erro.error)
+      return
+    }
+    buscarItens()
   } catch (err) {
     console.error('Erro ao deletar:', err)
   }
@@ -139,6 +160,15 @@ function AppMobile() {
           onChange={handleChange}
         />
 
+        <input
+          type="text"
+          name="contact"
+          placeholder="Contato (WhatsApp, Instagram ou e-mail)"
+          value={formData.contact}
+          onChange={handleChange}
+          required
+        />
+
         <button type="submit" disabled={enviando}>
           {enviando ? 'Enviando...' : 'Publicar anúncio'}
         </button>
@@ -150,19 +180,22 @@ function AppMobile() {
         <h2>Itens cadastrados</h2>
         {items.length === 0 && <p>Nenhum item cadastrado ainda.</p>}
         {items.map(item => (
-          <div key={item.id} className="item-card">
-            {item.imageUrl && (
-              <img src={item.imageUrl} alt={item.title} className="item-image" />
-          )}
-          <h3>{item.title}</h3>
-          <p>{item.description}</p>
-          <span className="categoria">{item.category}</span>
-          <strong>{item.isDonation ? 'Doação' : `R$ ${item.price}`}</strong>
-          <button onClick={() => handleDelete(item.id)} className="btn-delete">
-            Excluir
-          </button>
-        </div>
-        ))}
+  <div key={item.id} className="item-card">
+    {item.imageUrl && (
+      <img src={item.imageUrl} alt={item.title} className="item-image" />
+    )}
+    <h3>{item.title}</h3>
+    <p>{item.description}</p>
+    <span className="categoria">{item.category}</span>
+    <strong>{item.isDonation ? 'Doação' : `R$ ${item.price}`}</strong>
+    <span className="contato">📞 {item.contact}</span>
+    {item.ownerId === myOwnerId && (
+      <button onClick={() => handleDelete(item.id)} className="btn-delete">
+        Excluir
+      </button>
+    )}
+  </div>
+))}
       </section>
     </div>
   )

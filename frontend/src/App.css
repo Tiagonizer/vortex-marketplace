@@ -170,6 +170,11 @@
   font-weight: 600;
 }
 
+.item-card .contato {
+  font-size: 0.85rem;
+  color: #5a5a50;
+}
+
 .item-card strong {
   font-family: 'Fraunces', serif;
   font-size: 1.1rem;
