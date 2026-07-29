@@ -1,16 +1,6 @@
 {
   "items": [
     {
-      "id": "1785180159862",
-      "title": "teste",
-      "description": "teste",
-      "category": "Outros",
-      "price": "100",
-      "isDonation": false,
-      "imageUrl": "https://images.unsplash.com/photo-1544947950-fa07a98d237f",
-      "createdAt": "2026-07-27T19:22:39.862Z"
-    },
-    {
       "id": "1785270772805",
       "title": "Jaqueta",
       "description": "Com logo e cores da Unifor",
@@ -19,6 +9,16 @@
       "isDonation": false,
       "imageUrl": "https://cdn.awsli.com.br/2500x2500/1276/1276466/produto/139274605/568392594b.jpg",
       "createdAt": "2026-07-28T20:32:52.805Z"
+    },
+    {
+      "id": "1785286498713",
+      "title": "Livro Milk and Honey",
+      "description": "é uma coletânea de poemas e prosas sobre sobrevivência, trauma, abuso, amor, perda e feminilidade. A obra é dividida em quatro partes, guiando o leitor de momentos de dor profunda até a cura e o autoconhecimento",
+      "category": "Livros",
+      "price": "100",
+      "isDonation": false,
+      "imageUrl": "https://images.unsplash.com/photo-1544947950-fa07a98d237f",
+      "createdAt": "2026-07-29T00:54:58.713Z"
     }
   ]
 }
