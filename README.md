@@ -113,3 +113,7 @@ Esse episódio reforçou a importância de revisar cuidadosamente as respostas d
 [Conversa completa de desenvolvimento com a IA]
 
 [claude.ai/share/be52dc00-1086-4a35-9669-6d51c97f1fc1](https://claude.ai/share/be52dc00-1086-4a35-9669-6d51c97f1fc1)
+
+### Link do Vídeo
+
+https://youtu.be/DgoDAz2_lkg
